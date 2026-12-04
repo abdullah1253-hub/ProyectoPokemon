@@ -11,11 +11,28 @@
         <h1 class="titulo-listado titulo-batalla">Battle arena</h1>
     </div>
 
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
     <div class="arena-box">
         <div class="combatant">
             <div class="combatant-label">Trainer: {{ trainer }}</div>
             <h1 class="combatant-name">{{ user_pokemon.name }}</h1>
+            <div class="type-list">
+                {% for tipo in user_pokemon.types %}
+                <span class="type-badge">{{ tipo }}</span>
+                {% endfor %}
+            </div>
             <img src="{{ user_pokemon.sprites.front_default }}" alt="{{ user_pokemon.name }}" class="combatant-img">
+
+            <div class="hp-panel">
+                <div class="hp-label">HP {{ user_hp }} / {{ user_pokemon.max_hp }}</div>
+                <div class="hp-bar">
+                    <div class="hp-fill" style="width: {{ (user_hp * 100 / user_pokemon.max_hp) | int }}%;"></div>
+                </div>
+            </div>
+
             <div class="combatant-stats">
                 Height: <strong>{{ user_pokemon.height }}</strong> | Weight: <strong>{{ user_pokemon.weight }}</strong>
             </div>
@@ -24,9 +41,22 @@
         <div class="vs-badge">VS</div>
 
         <div class="combatant">
-            <div class="combatant-label">Random rival</div>
+            <div class="combatant-label">Trainer: {{ rival_trainer }}</div>
             <h1 class="combatant-name">{{ rival_pokemon.name }}</h1>
+            <div class="type-list">
+                {% for tipo in rival_pokemon.types %}
+                <span class="type-badge">{{ tipo }}</span>
+                {% endfor %}
+            </div>
             <img src="{{ rival_pokemon.sprites.front_default }}" alt="{{ rival_pokemon.name }}" class="combatant-img">
+
+            <div class="hp-panel">
+                <div class="hp-label">HP {{ rival_hp }} / {{ rival_pokemon.max_hp }}</div>
+                <div class="hp-bar">
+                    <div class="hp-fill" style="width: {{ (rival_hp * 100 / rival_pokemon.max_hp) | int }}%;"></div>
+                </div>
+            </div>
+
             <div class="combatant-stats">
                 Height: <strong>{{ rival_pokemon.height }}</strong> | Weight: <strong>{{ rival_pokemon.weight }}</strong>
             </div>
@@ -38,14 +68,44 @@
             <span>01</span>
             <h2>Attacks of {{ user_pokemon.name|upper }}</h2>
         </div>
-        <div class="moves-list">
+
+        {% if not battle_over %}
+        <form method="POST" action="{{ url_for('pokemon.battle') }}" class="moves-list">
             {% for move in user_moves %}
-            <div class="move-card">
-                <div class="move-name">{{ move.name }}</div>
-                <div class="move-type">{{ move.type }}</div>
-            </div>
+            <button type="submit" name="move" value="{{ move.name }}" class="move-card move-button">
+                <span class="move-name">{{ move.name }}</span>
+                <span class="move-type">{{ move.type }}</span>
+            </button>
             {% endfor %}
+        </form>
+        {% else %}
+        <div class="battle-result">
+            <p class="winner-text">🏆 {{ winner_name }} wins the battle!</p>
+            <div class="battle-actions">
+                <form method="POST" action="{{ url_for('pokemon.battle_new') }}">
+                    <button type="submit" class="btn-empezar">New battle</button>
+                </form>
+                <a href="{{ url_for('pokemon.listado') }}" class="btn-clear">Back to list</a>
+            </div>
         </div>
+        {% endif %}
+    </div>
+
+    <div class="battle-log-panel">
+        <div class="panel-title">
+            <span>02</span>
+            <h2>Battle log</h2>
+        </div>
+
+        {% if battle_log %}
+        <ol class="battle-log">
+            {% for line in battle_log %}
+            <li>{{ line }}</li>
+            {% endfor %}
+        </ol>
+        {% else %}
+        <p class="empty-log">The battle has not started yet. Choose an attack.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

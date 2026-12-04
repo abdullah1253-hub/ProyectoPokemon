@@ -951,3 +951,95 @@ a {
     color: white;
     transform: translateY(-2px);
 }
+
+/* =========================
+   9. BATTLE HP, LOG AND ACTIONS
+   ========================= */
+.hp-panel {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 15px;
+}
+
+.hp-label {
+    color: #c3cdd6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border: 1px solid #2b3249;
+    border-radius: 4px;
+    background: #2b3249;
+}
+
+.hp-fill {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #33cc66, #a3e635);
+    transition: width 0.3s ease;
+}
+
+.battle-log-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: #1a1e36;
+    border: 2px solid #ff3366;
+    border-radius: 12px;
+    box-shadow: 0 6px 0 #0d101d;
+}
+
+.battle-log {
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 0;
+    padding-left: 22px;
+    color: #c3cdd6;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.battle-log li {
+    margin-bottom: 6px;
+}
+
+.battle-result {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.winner-text {
+    margin-bottom: 15px;
+    color: #ffcb05;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.battle-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.move-button {
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.empty-log {
+    color: #c3cdd6;
+    font-size: 13px;
+}

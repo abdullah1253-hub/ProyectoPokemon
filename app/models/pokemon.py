@@ -55,5 +55,7 @@ class Pokemon:
             "stats": self.stats,
             "moves": self.moves,
             "sprites": self.sprites,
+            "height": self.height,
+            "weight": self.weight,
             "max_hp": self.max_hp,
         }

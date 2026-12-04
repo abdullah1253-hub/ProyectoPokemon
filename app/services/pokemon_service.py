@@ -1,3 +1,8 @@
+import random
+
+from app.repositories.pokemon_repository import PokemonRepository
+
+_pokemons_cache = PokemonRepository().get_all()
 
 
 def get_all_pokemons():
@@ -43,8 +48,21 @@ def get_all_types():
             types_set.add(t)
     return sorted(list(types_set))
 
-def get_random_rival(starter_name: str):
-    rival_options = [p for p in _pokemons_cache if p.get('name', '').lower() != starter_name.strip().lower()]
+def get_random_rival(starter_name: str, exclude_name: str | None = None):
+    starter = starter_name.strip().lower()
+    excluded_names = {starter}
+    if exclude_name:
+        excluded_names.add(exclude_name.strip().lower())
+
+    rival_options = [
+        p for p in _pokemons_cache
+        if p.get('name', '').lower() not in excluded_names
+    ]
+    if not rival_options:
+        rival_options = [
+            p for p in _pokemons_cache
+            if p.get('name', '').lower() != starter
+        ]
     if rival_options:
         return random.choice(rival_options)
     return get_pokemon_by_name(starter_name)
