@@ -58,8 +58,9 @@ ProyectoPokemon/
 3. Ejecutar la aplicación desde la raíz del proyecto:
 
    ```bash
-   python run.py
+   python -m run
    ```
+   - ahora se ejecuta con -m run porque no forma parte de la aplicación y solo se usa para ejecutar
 
 La aplicación se despliega en `http://localhost:8080/`.
 
