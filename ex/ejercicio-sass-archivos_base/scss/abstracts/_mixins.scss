@@ -1,0 +1,9 @@
+// Mixins del proyecto
+
+// ---------- APARTADO 4.1 ----------
+@use "sass:color";
+
+@mixin aviso($color, $grosor: 3px) {
+  border-left: $grosor solid $color;
+  color: color.adjust($color, $lightness: -20%);
+}

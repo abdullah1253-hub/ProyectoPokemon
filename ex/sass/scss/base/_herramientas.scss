@@ -1,0 +1,53 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:color";
+@use "variables" as v;
+
+// Convierte px (con unidad o sin ella) a rem
+@function a-rem($valor) {
+  @if math.is-unitless($valor) {
+    @return math.div($valor, 16) * 1rem;
+  }
+  @if math.unit($valor) == "px" {
+    @return math.div($valor, 16px) * 1rem;
+  }
+  @error "a-rem() espera px o número sin unidad, no #{$valor}.";
+}
+
+// Mixin de media query con @content
+@mixin desde($nombre) {
+  @if map.has-key(v.$cortes, $nombre) {
+    @media (min-width: map.get(v.$cortes, $nombre)) {
+      @content;
+    }
+  } @else {
+    @error "Punto de corte no definido: #{$nombre}.";
+  }
+}
+
+// Mixin con ramas condicionales y manipulación moderna de color
+@mixin estilo-boton($variante, $color: v.$marca) {
+  display: inline-block;
+  padding: a-rem(8) a-rem(16);
+  border-radius: a-rem(6);
+  text-decoration: none;
+  border: 1px solid transparent;
+
+  @if $variante == solido {
+    background-color: $color;
+    color: #fff;
+
+    &:hover {
+      background-color: color.scale($color, $lightness: -18%);
+    }
+  } @else if $variante == suave {
+    background-color: color.mix(#fff, $color, 88%);
+    color: color.scale($color, $lightness: -30%);
+  } @else if $variante == fantasma {
+    background-color: transparent;
+    color: $color;
+    border-color: $color;
+  } @else {
+    @error "Variante desconocida: #{$variante}.";
+  }
+}

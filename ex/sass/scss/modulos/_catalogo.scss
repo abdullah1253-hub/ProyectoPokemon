@@ -1,0 +1,53 @@
+@use "../base/variables" as v;
+@use "../base/herramientas" as h;
+
+// Selector marcador: no genera CSS por sí mismo, solo cuando se hace @extend
+%caja-limpia {
+  border: 1px solid v.$borde;
+  border-radius: h.a-rem(8);
+  padding: h.a-rem(16);
+  background-color: #fff;
+}
+
+.catalogo {
+  display: grid;
+  gap: h.a-rem(16);
+
+  @include h.desde(tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h.desde(escritorio) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.libro {
+  @extend %caja-limpia;
+
+  &__titulo {
+    margin-top: 0;
+  }
+
+  &--agotado {
+    opacity: 0.6;
+  }
+}
+
+.aviso-stock {
+  @extend %caja-limpia;
+}
+
+.accion {
+  &--comprar {
+    @include h.estilo-boton(solido);
+  }
+
+  &--reservar {
+    @include h.estilo-boton(suave);
+  }
+
+  &--ver {
+    @include h.estilo-boton(fantasma);
+  }
+}

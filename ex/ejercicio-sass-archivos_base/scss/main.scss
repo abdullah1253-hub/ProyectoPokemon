@@ -1,0 +1,28 @@
+// main.scss · hoja global: se compila a css/main.css
+@use "abstracts" as *;
+@use "components/avisos";
+@use "components/etiquetas";
+@use "components/botones";
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background-color: $fondo;
+  color: $texto;
+}
+
+.pagina {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.pedidos {
+  padding: 0;
+  list-style: none;
+}
+
+.pedidos li {
+  margin-bottom: 0.5rem;
+}

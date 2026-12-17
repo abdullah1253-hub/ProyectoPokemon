@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.contenedor {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* 1. Colocación por números de línea y relleno denso */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(8rem, auto); /* Alto mínimo para filas automáticas */
+  gap: 1rem;
+}
+
+.nota {
+  padding: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.nota--banner {
+  grid-column: 1 / -1; /* Desde la primera línea hasta la última */
+  background-color: #1e293b;
+  color: #fff;
+}
+
+.nota__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover; /* Recorta sin deformar */
+  display: block;
+}
+
+@media (min-width: 48rem) {
+  .portada {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Líneas explícitas: columnas 1 a 3 y filas 2 a 4 */
+  .nota--principal {
+    grid-column: 1 / 3;
+    grid-row: 2 / 4;
+  }
+
+  .nota--ancha {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 72rem) {
+  .portada {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense; /* Sube tarjetas pequeñas para tapar huecos */
+  }
+}
+
+/* 2. auto-fill: mantiene columnas vacías reservadas si hay pocos elementos */
+.archivo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.archivo__ficha {
+  padding: 1.25rem;
+  background-color: #e2e8f0;
+}
+
+/* 3. Alineación del contenedor (place-items) vs celda concreta (justify/align-self) */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  min-height: 10rem;
+  padding: 1rem;
+  background-color: #f1f5f9;
+  place-items: center; /* Equivalente a align-items: center + justify-items: center */
+}
+
+.metrica {
+  padding: 0.75rem 1.25rem;
+  background-color: #fff;
+  border: 1px solid #94a3b8;
+}
+
+.metrica--destacada {
+  justify-self: stretch; /* Estira horizontalmente solo esta celda */
+  align-self: end;       /* Baja solo esta celda */
+  text-align: center;
+}

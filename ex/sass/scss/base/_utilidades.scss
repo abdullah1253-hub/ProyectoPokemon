@@ -1,0 +1,16 @@
+@use "variables" as v;
+@use "herramientas" as h;
+
+// Bucle @for: genera .mb-1 (0.5rem) hasta .mb-4 (2rem)
+@for $nivel from 1 through 4 {
+  .mb-#{$nivel} {
+    margin-bottom: h.a-rem($nivel * 8);
+  }
+}
+
+// @each sobre una lista de pares
+@each $etiqueta, $valor in v.$alineaciones {
+  .texto-#{$etiqueta} {
+    text-align: $valor;
+  }
+}

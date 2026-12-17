@@ -1,0 +1,212 @@
+:root {
+  --primario: #0c4a6e;
+  --claro: #f0f9ff;
+  --borde: #7dd3fc;
+  --texto: #0f172a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--texto);
+  background-color: #f8fafc;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+.cabecera,
+.pie {
+  background-color: var(--primario);
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+.cabecera h1,
+.cabecera p,
+.pie p {
+  margin: 0;
+}
+
+.menu,
+.buscador,
+.contenido,
+.horario {
+  padding: 1rem 1.5rem;
+}
+
+.menu,
+.horario {
+  background-color: var(--claro);
+}
+
+.buscador input {
+  inline-size: 100%;
+  padding: 0.5rem;
+  margin-block: 0.25rem;
+}
+
+.fotos__item {
+  margin: 0;
+}
+
+.fotos__item img {
+  inline-size: 100%;
+}
+
+.fotos__item figcaption {
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.talleres__lista {
+  list-style: none;
+  padding: 0;
+}
+
+.talleres__item {
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
+
+/* =========================================================
+   TU SOLUCIÓN DEBAJO DE ESTA MARCA
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   APARTADO 1 · Estructura de la página
+   --------------------------------------------------------- */
+
+   .pagina{
+    max-width: 75rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-areas: 
+    "cabecera"
+    "menu"
+    "buscador"
+    "contenido"
+    "horario"
+    "pie";
+    grid-template-columns: minmax(0,1fr);
+   }
+
+      .cabecera {
+      grid-area: cabecera;
+    }
+
+    .menu {
+      grid-area: menu;
+    }
+
+    .buscador {
+      grid-area: buscador;
+    }
+
+    .contenido {
+      grid-area: contenido;
+    }
+
+    .horario {
+      grid-area: horario;
+    }
+
+    .pie {
+      grid-area: pie;
+    }
+
+    @media (min-width: 60rem){
+      .pagina{
+        grid-template-columns: 15rem 1fr 16rem;
+        grid-template-areas:
+        "cabecera cabecera cabecera"
+        "menu buscador horario"
+        "menu contenido horario"
+        "pie pie pie";
+
+    }}
+
+/* ---------------------------------------------------------
+   APARTADO 2 · Galería
+   --------------------------------------------------------- */
+
+    .fotos{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .fotos__item--portada{
+      grid-column: span 2;
+    }
+
+    @media (min-width :36rem){
+      .fotos{
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      }
+      .fotos__item--portada{
+        grid-column: span 2;
+        grid-row: span 2 ;
+      }
+    }
+
+
+
+/* 2 · ¿auto-fit o auto-fill? ¿Por qué?
+    auto-fit, porque colapsa las columnas vacias y hace que las fotos existentes se estiren para ocupar todo el ancho d la fila si hay muy pocas fotos( con autofill se quedarian huecos vacios reservados)
+*/
+
+
+
+/* ---------------------------------------------------------
+   APARTADO 3 · Horario
+   --------------------------------------------------------- */
+
+   .horario__lista{
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+   }
+   .horario__lista dd{
+    margin: 0;
+   }
+   .horario__lista dt{
+    font-weight: bold;
+   }
+
+
+
+/* ---------------------------------------------------------
+   APARTADO 4 · Lista de talleres (mobile first)
+   --------------------------------------------------------- */
+  .talleres__lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 37.5rem) {
+.talleres__lista {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 75rem){
+   .talleres__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}}
+

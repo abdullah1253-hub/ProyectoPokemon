@@ -1,0 +1,21 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+.etiqueta {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+// ---------- APARTADO 4.2 ----------
+@each $estado, $datos in $estados {
+  .etiqueta--#{$estado} {
+    background-color: map.get($datos, color);
+
+    &::before {
+      content: "#{map.get($datos, icono)} ";
+    }
+  }
+}

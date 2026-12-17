@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica Grid · Exposición «Mareas de antaño»</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/talleres-antiguo.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="cabecera">
+      <h1>Museo do Mar de Breamar</h1>
+      <p>Exposición «Mareas de antaño»</p>
+    </header>
+
+    <nav class="menu" aria-label="Secciones">
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Colección</a></li>
+        <li><a href="#">Exposiciones</a></li>
+        <li><a href="#">Talleres</a></li>
+        <li><a href="#">Visita</a></li>
+      </ul>
+    </nav>
+
+    <form class="buscador" role="search">
+      <label for="busqueda">Buscar en la colección</label>
+      <input id="busqueda" type="search" placeholder="Pieza, embarcación o puerto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <main class="contenido">
+      <h2>Imágenes de la exposición</h2>
+      <section class="fotos">
+        <figure class="fotos__item fotos__item--portada">
+          <img src="img/foto1.svg" alt="Dorna faenando en la ría">
+          <figcaption>La dorna</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto2.svg" alt="Antigua lonja de pescado">
+          <figcaption>La lonja</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto3.svg" alt="Redeiras cosiendo redes en el muelle">
+          <figcaption>Redeiras</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto4.svg" alt="Faro de la punta norte">
+          <figcaption>El faro</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto5.svg" alt="Astillero de ribera">
+          <figcaption>Astillero</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto6.svg" alt="Fábrica de conservas">
+          <figcaption>La conservera</figcaption>
+        </figure>
+        <figure class="fotos__item">
+          <img src="img/foto7.svg" alt="Regata de traineras">
+          <figcaption>Regata</figcaption>
+        </figure>
+      </section>
+
+      <section class="talleres">
+        <h2>Talleres</h2>
+        <ul class="talleres__lista">
+          <li class="talleres__item">Nudos marineros</li>
+          <li class="talleres__item">Maquetas de barcos</li>
+          <li class="talleres__item">Cartografía</li>
+          <li class="talleres__item">Cocina del mar</li>
+          <li class="talleres__item">Fotografía antigua</li>
+          <li class="talleres__item">Cuentos de faro</li>
+          <li class="talleres__item">Redes y aparejos</li>
+          <li class="talleres__item">Mareas y lunas</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="horario">
+      <h2>Horario</h2>
+      <dl class="horario__lista">
+        <dt>lun.</dt>
+        <dd>Cerrado</dd>
+        <dt>mar.–vie.</dt>
+        <dd>10:00–14:00 y 16:00–19:00</dd>
+        <dt>sáb.</dt>
+        <dd>10:00–20:00</dd>
+        <dt>dom.</dt>
+        <dd>10:00–14:00</dd>
+      </dl>
+    </aside>
+
+    <footer class="pie">
+      <p>Avenida da Ribeira, 3 · Breamar</p>
+    </footer>
+  </div>
+</body>
+</html>

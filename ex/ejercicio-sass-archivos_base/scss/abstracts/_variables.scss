@@ -1,0 +1,11 @@
+// Colores generales
+$color-primario: #2563eb;
+$texto: #1f2937;
+$fondo: #f9fafb;
+
+// Estados de los pedidos: cada estado es un mapa con su color y su icono
+$estados: (
+  pendiente: (color: #b45309, icono: "⏳"),
+  enviado:   (color: #1d4ed8, icono: "➜"),
+  entregado: (color: #15803d, icono: "✓"),
+);

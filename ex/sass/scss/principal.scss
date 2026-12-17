@@ -1,0 +1,10 @@
+@use "base/variables" as v;
+@use "base/utilidades";
+@use "modulos/catalogo";
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: v.$superficie;
+  color: v.$tinta;
+}

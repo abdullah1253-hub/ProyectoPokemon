@@ -1,0 +1,108 @@
+/* estilos.css · escribe aquí los apartados 2.1 y 2.2 */
+
+/* ===================== ESCRIBE DEBAJO DE ESTA MARCA ===================== */
+
+/* ---------- 2.1 · Barra de navegación ---------- */
+.cabecera{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 1rem;
+   text-decoration: none;
+}
+
+.cabecera a{
+   text-decoration: none ;
+}
+
+.cabecera__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.cabecera__menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+
+.cabecera__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+   .cabecera{
+      flex-direction: row;
+   }
+
+   .cabecera__logo,
+   .cabecera__acciones{
+      flex: 1;
+   }
+
+   .cabecera__acciones{
+      justify-content: flex-end;
+   }
+}
+
+/* ---------- 2.2 · Cartelera: contenedor y reparto en filas ---------- */
+
+*,*::before,
+*,*::after{
+   box-sizing: border-box;
+}
+
+.cartelera{
+   max-width: 75rem;
+   margin-inline: auto;
+   padding: 1.5;
+}
+
+
+.cartelera__lista{
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1.5rem;
+}
+
+
+/* ---------- 2.2 · Componente obra y sus variantes ---------- */
+.obra{
+   flex: 1 1 15rem;
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+}
+.obra__boton{
+   margin-top: auto;
+   align-self: flex-start;
+}
+
+.obra__estreno::before{
+   content: "ESTRENO";
+   background-color: gold;
+   align-self: flex-start;
+   padding: 0.25rem 0.5rem;
+   font-size: 0.75rem;
+   font-weight: bold;
+}
+.obra__agotada{
+   opacity: 0.5;
+}
+
+.obra__agotada, .obra__boton{
+   display: none;
+}
+
+
+/* 2.2 · Pregunta: si en la regla que reparte las tarjetas cambiaras 15rem
+   por 22rem, ¿cuántas tarjetas habría en la primera fila a 1280 px? ¿Por qué?
+   Respuesta:
+
+*/
+

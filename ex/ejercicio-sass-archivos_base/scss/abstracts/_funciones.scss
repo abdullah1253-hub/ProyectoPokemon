@@ -1,0 +1,6 @@
+// Funciones del proyecto
+
+// ---------- APARTADO 4.3 ----------
+@function hueco($n) {
+  @return $n * 0.5rem;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podcast · Temporada 2</title>
+  <link rel="stylesheet" href="episodios.css">
+</head>
+<body>
+  <main class="contenido">
+    <h1>Archivo de audio</h1>
+
+    <div class="filtros">
+      <button type="button" class="filtros__btn">Todos</button>
+      <button type="button" class="filtros__btn">Entrevistas</button>
+      <button type="button" class="filtros__btn">Directos</button>
+      <span class="filtros__orden">Orden: recientes</span>
+    </div>
+
+    <ul class="episodios">
+      <li class="episodio">
+        <div class="episodio__portada"></div>
+        <div class="episodio__texto">
+          <h3>Ep. 12 · Tipografía en pantalla</h3>
+          <p>Legibilidad, interlineado y contraste en dispositivos móviles.</p>
+        </div>
+        <span class="episodio__duracion">28:10</span>
+      </li>
+
+      <li class="episodio episodio--destacado">
+        <div class="episodio__portada"></div>
+        <div class="episodio__texto">
+          <h3>Ep. 11 · Arquitectura de hojas de estilo</h3>
+          <p>Cómo dividir un proyecto grande sin duplicar reglas.</p>
+        </div>
+        <span class="episodio__duracion">41:05</span>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="reproductor">
+    <div class="reproductor__info">
+      <p class="reproductor__titulo">Ep. 12 · Tipografía en pantalla y ritmos verticales muy largos</p>
+    </div>
+    <div class="reproductor__controles">
+      <button type="button">Anterior</button>
+      <button type="button">Pausa</button>
+      <button type="button">Siguiente</button>
+    </div>
+    <span class="reproductor__tiempo">12:34 / 28:10</span>
+  </footer>
+</body>
+</html>

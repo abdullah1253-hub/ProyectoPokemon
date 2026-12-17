@@ -1,0 +1,56 @@
+/* aspecto.css · colores, tipografía, bordes y fondos · NO SE MODIFICA
+   No contiene ninguna regla de colocación ni de maquetación. */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+  background-color: #f8fafc;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.cabecera {
+  padding: 1rem;
+  background-color: #7f1d1d;
+}
+
+.cabecera a {
+  color: #fff;
+}
+
+.cabecera__logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.boton {
+  padding: 0.5rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+
+.cartelera__titulo {
+  margin-block-end: 1rem;
+}
+
+.obra {
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background-color: #fff;
+}
+
+.obra__datos {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.obra__boton {
+  color: #7f1d1d;
+}

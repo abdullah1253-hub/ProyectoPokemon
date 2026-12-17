@@ -1,0 +1,12 @@
+{
+  "name": "e4-copia-sass",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map scss:css",
+    "watch": "sass --watch --no-source-map scss:css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

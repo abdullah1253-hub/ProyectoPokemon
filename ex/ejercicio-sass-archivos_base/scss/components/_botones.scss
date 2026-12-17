@@ -1,0 +1,15 @@
+@use "../abstracts" as *;
+
+.boton {
+  display: inline-block;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+// ---------- APARTADO 4.3 ----------
+.boton--contorno {
+  background-color: #fff;
+  color: $color-primario;
+  border: 1px solid $color-primario;
+  padding: hueco(1) hueco(2);
+}

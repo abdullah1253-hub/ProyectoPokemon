@@ -1,0 +1,20 @@
+/* talleres-antiguo.css · versión desktop-first (apartado 4) */
+
+.talleres__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1199px) {
+  .talleres__lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .talleres__lista {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
